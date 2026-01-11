@@ -1,0 +1,2168 @@
+/* 1 */
+/* Reset cơ bản để đảm bảo hiển thị giống nhau trên các trình duyệt */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* 1. Phần bao ngoài cùng (Nền màu hồng) */
+.promo-banner {
+    width: 100%;
+    background-color: #f3a9c3; /* Mã màu gốc từ style inline */
+    display: block;
+}
+
+/* 2. Phần khung chứa nội dung (Canh giữa trang) */
+.promo-container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 1152px; /* Tương đương max-w-6xl */
+    padding-left: 0;   /* Mặc định trên mobile là 0 */
+    padding-right: 0;
+}
+
+/* 3. Thẻ liên kết */
+.promo-link {
+    display: block;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* 4. Hình ảnh */
+.promo-image {
+    width: 100%;       /* Chiếm hết chiều rộng khung chứa */
+    height: auto;      /* Giữ tỉ lệ ảnh chuẩn */
+    display: block;    /* Xóa khoảng trắng thừa dưới chân ảnh */
+}
+
+/* --- Media Queries (Xử lý Responsive) --- */
+
+/* Màn hình Tablet trở lên (>= 768px - tương đương md:) */
+@media (min-width: 768px) {
+    .promo-container {
+        padding-left: 32px;  /* px-8 */
+        padding-right: 32px; /* px-8 */
+    }
+}
+
+/* Màn hình Laptop lớn trở lên (>= 1024px - tương đương lg:) */
+@media (min-width: 1024px) {
+    .promo-container {
+        padding-left: 32px;  /* Giữ nguyên px-8 như code gốc */
+        padding-right: 32px;
+    }
+}
+/* 2 */
+.momo-header {
+    position: none;
+    top: 0;
+    z-index: 50;
+    width: 100%;
+    background-color: white;
+    height: 64px;
+    box-shadow: inset 0px -1px 0px 0px rgba(0,0,0,0.08);
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 16px;
+    height: 100%;
+}
+
+/* --- 3. LOGO --- */
+.logo-container { margin-right: 24px; }
+.brand-logo img { height: 36px; width: 36px; display: block; }
+
+/* --- 4. DESKTOP MENU (Cấp 1) --- */
+.desktop-menu { display: none; flex: 1; }
+.menu-list { display: flex; list-style: none; gap: 4px; }
+.menu-item { position: relative; } /* Quan trọng để định vị menu con */
+
+.nav-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    height: 32px;
+    padding: 0 12px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #111827;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.nav-link:hover { background-color: #f3f4f6; }
+
+.icon-chevron {
+    width: 14px; height: 14px; margin-left: 6px;
+    transition: transform 0.3s ease;
+}
+
+/* Xoay mũi tên khi hover (sẽ được JS trigger class active hoặc hover CSS) */
+.menu-item:hover .icon-chevron { transform: rotate(180deg); }
+
+
+/* --- 5. MEGA MENU (MENU DỊCH VỤ - Cấp 2) --- */
+.mega-menu {
+    position: absolute;
+    top: 100%;
+    left: -20px;
+    width: 960px; /* Rộng giống hình ảnh */
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px -10px rgba(0,0,0,0.15);
+    padding: 24px;
+    z-index: 10021;
+    
+    /* Ẩn mặc định */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: all 0.25s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* Hiển thị Mega Menu khi hover vào li cha */
+.menu-item.has-dropdown:hover .mega-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(10px); /* Đẩy xuống 1 chút để không dính sát nút */
+}
+
+/* Grid layout 3 cột */
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px 32px; /* Khoảng cách hàng/cột */
+}
+
+/* Item con trong menu */
+.service-item {
+    display: flex;
+    align-items: flex-start;
+    text-decoration: none;
+    padding: 8px;
+    border-radius: 8px;
+    transition: background-color 0.2s;
+}
+
+.service-item:hover { background-color: #f9fafb; }
+
+.service-icon {
+    width: 32px; height: 32px;
+    flex-shrink: 0;
+    margin-right: 12px;
+    margin-top: 2px;
+}
+
+.service-icon img {
+    width: 100%; height: 100%; object-fit: contain;
+    /* Bộ lọc để biến icon màu đen thành màu hồng MoMo (nếu icon gốc là đen) */
+    /* filter: invert(16%) sepia(63%) saturate(3084%) hue-rotate(308deg) brightness(85%) contrast(101%); */
+    /* Icon MoMo thực tế thường đã có màu, nếu chưa có thì bỏ comment dòng trên */
+}
+
+.service-content { display: flex; flex-direction: column; }
+.service-title { font-size: 15px; font-weight: 600; color: #1f2937; margin-bottom: 2px; }
+.service-desc { font-size: 13px; color: #6b7280; line-height: 1.4; }
+
+
+/* --- 6. RIGHT ACTIONS & SEARCH --- */
+.header-actions { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+
+.search-form { position: relative; }
+.input-group { position: relative; width: 100%; }
+.search-input {
+    display: block; height: 36px; width: 220px;
+    padding: 4px 36px 4px 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    outline: none; font-size: 14px;
+    background-color: white;
+}
+.search-input:focus { border-color: #d82d8b; /* Màu hồng khi focus */ }
+
+.search-btn {
+    position: absolute; right: 0; top: 0; bottom: 0;
+    width: 36px; background: none; border: none;
+    display: flex; align-items: center; justify-content: center;
+    color: #9ca3af; cursor: pointer;
+}
+.icon-search { width: 18px; height: 18px; }
+
+/* --- 7. MOBILE HAMBURGER --- */
+.mobile-toggle-wrapper { display: block; }
+.mobile-hamburger-btn {
+    display: flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px;
+    background: transparent; border: none;
+    cursor: pointer; color: #374151;
+}
+.icon-menu { width: 28px; height: 28px; }
+.hidden { display: none !important; }
+
+/* --- 8. RESPONSIVE --- */
+@media (min-width: 1024px) {
+    .desktop-menu { display: flex; } /* Hiện menu trên desktop */
+    .mobile-toggle-wrapper { display: none; } /* Ẩn nút hamburger */
+}
+/* --- DROPDOWN TIÊU CHUẨN (Cho Về MoMo, Tin tức...) --- */
+.standard-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 320px; /* Độ rộng vừa phải cho menu dọc */
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    padding: 12px;
+    z-index: 10001;
+    
+    /* Hiệu ứng ẩn/hiện */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: all 0.2s ease;
+}
+
+/* Hiển thị khi hover vào menu-item */
+.menu-item:hover .standard-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(8px);
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 12px;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+
+.dropdown-item:hover {
+    background-color: #f9fafb;
+}
+
+.dropdown-icon {
+    width: 24px;
+    height: 24px;
+    margin-right: 12px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.dropdown-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.dropdown-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.item-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 2px;
+}
+
+.item-desc {
+    font-size: 13px;
+    color: #6b7280;
+    line-height: 1.4;
+}
+/* Đặc thù cho Mega Menu của Blog (2 cột) */
+.blog-menu {
+    width: 500px; /* Rộng hơn dropdown thường nhưng hẹp hơn mega menu dịch vụ */
+    left: auto;
+    left: 0; /* Đẩy sang phải để không bị tràn màn hình */
+    padding: 20px;
+}
+
+.blog-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Chia đôi 2 cột bằng nhau */
+    gap: 20px 30px;
+    width:100%;
+    max-width: 500px;
+}
+
+.blog-column {
+    display: flex;
+    flex-direction: column;
+}
+/* 3 */
+/* --- BREADCRUMB NAVIGATION --- */
+
+/* 1. Thanh điều hướng chính */
+.breadcrumb-section {
+    position: sticky; /* Dính ở trên cùng khi cuộn */
+    top: 0; 
+    z-index: 40; /* Thấp hơn header chính (z-index: 50) nhưng cao hơn nội dung */
+    background-color: white;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); /* Bóng đổ nhẹ */
+    border-bottom: 1px solid #f3f4f6;
+}
+
+/* 2. Container giới hạn chiều rộng */
+.breadcrumb-container {
+    max-width: 1152px;
+    margin: 0 auto;
+    /* padding: 0 16px; bỏ padding ngang để scroll mượt từ mép màn hình trên mobile */
+}
+
+/* 3. Danh sách cuộn ngang */
+.breadcrumb-list {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    padding: 12px 16px;
+    overflow-x: auto; /* Cho phép cuộn ngang */
+    white-space: nowrap; /* Không xuống dòng */
+    
+    /* Ẩn thanh cuộn nhưng vẫn cuộn được */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+}
+
+/* Ẩn thanh cuộn cho Chrome/Safari/Opera */
+.breadcrumb-list::-webkit-scrollbar {
+    display: none;
+}
+
+/* 4. Các thành phần chung */
+.crumb-item, .crumb-service {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0; /* Không bị co lại khi màn hình nhỏ */
+}
+
+.crumb-link, .service-link {
+    text-decoration: none;
+    font-size: 14px;
+    color: #1f2937; /* Màu xám đậm */
+    font-weight: 500;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+}
+
+/* Hiệu ứng hover */
+.crumb-link:hover, .service-link:hover {
+    color: #d82d8b; /* Màu hồng MoMo */
+}
+
+/* 5. Icon Home */
+.home-icon svg {
+    width: 18px;
+    height: 18px;
+    color: #4b5563;
+}
+.home-icon:hover svg {
+    color: #d82d8b;
+}
+
+/* 6. Mũi tên phân cách (>) */
+.crumb-separator {
+    display: flex;
+    align-items: center;
+    margin: 0 10px;
+    color: #9ca3af; /* Màu xám nhạt */
+}
+.icon-chevron-right {
+    width: 16px;
+    height: 16px;
+}
+
+/* 7. Trạng thái Active (Màu hồng đậm, in đậm) */
+.crumb-item.active .crumb-link {
+    color: #d82d8b;
+    font-weight: 700;
+}
+
+/* 8. Service Items (Có icon ảnh nhỏ) */
+.service-link img {
+    width: 20px;
+    height: 20px;
+    margin-right: 8px;
+    object-fit: contain;
+}
+
+/* 9. Đường gạch dọc phân cách (|) */
+.service-divider {
+    margin: 0 12px;
+    color: #e5e7eb; /* Màu xám rất nhạt */
+    font-size: 14px;
+    font-weight: 300;
+    user-select: none; /* Không cho bôi đen */
+}
+
+/* RESPONSIVE */
+@media (min-width: 1024px) {
+    .breadcrumb-container {
+        padding: 0 32px; /* Thêm padding trên màn hình lớn */
+    }
+    
+    .breadcrumb-list {
+        padding: 16px 0; /* Giãn cách trên dưới rộng hơn chút */
+    }
+}
+/* 4 */
+/* --- HERO SLIDER SECTION --- */
+
+.hero-section {
+    position: relative;
+    width: 100%;
+    /* Điều chỉnh margin âm để kéo nội dung bên dưới lên khớp với đường cong (nếu cần) */
+    margin-bottom: -1.5rem; 
+    overflow: hidden;
+}
+
+/* 1. Phần khung chứa ảnh và hiệu ứng cắt cong */
+.hero-image-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    
+    /* TỈ LỆ KHUNG HÌNH (Aspect Ratio) giống code gốc */
+    /* Mobile: 5/6 */
+    aspect-ratio: 5/6; 
+    
+    /* Áp dụng đường cắt cong bằng SVG */
+    -webkit-clip-path: url(#hero-curve-clip-mobile);
+    clip-path: url(#hero-curve-clip-mobile);
+}
+
+.hero-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+}
+
+/* Responsive cho Desktop */
+@media (min-width: 640px) {
+    .hero-image-wrapper {
+        /* Desktop: 96/37 (~2.6) - Banner dài ngang */
+        aspect-ratio: 96/37;
+        
+        /* Đường cong mượt hơn cho màn hình rộng */
+        -webkit-clip-path: url(#hero-curve-clip);
+        clip-path: url(#hero-curve-clip);
+    }
+}
+
+/* 2. Nút điều hướng (Custom Navigation) */
+.hero-nav-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    max-width: 1152px; /* Căn theo chuẩn layout */
+    padding: 0 20px;
+    z-index: 10;
+    pointer-events: none; /* Để click xuyên qua vùng trống */
+    height: 0; /* Không chiếm diện tích dọc */
+}
+
+.hero-btn {
+    width: 44px !important;
+    height: 44px !important;
+    background-color: white;
+    border-radius: 50%;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    border: 1px solid #e5e7eb;
+    color: #374151; /* Màu mũi tên xám */
+    pointer-events: auto; /* Kích hoạt lại click cho nút */
+    transition: all 0.2s ease;
+}
+
+/* Mặc định Swiper dùng icon font, ta ghi đè để chỉnh size/màu */
+.hero-btn::after {
+    font-size: 18px !important;
+    font-weight: bold;
+}
+
+.hero-btn:hover {
+    background-color: #f9fafb;
+    transform: scale(1.05);
+}
+
+/* Vị trí nút */
+.swiper-button-prev { left: 16px !important; }
+.swiper-button-next { right: 16px !important; }
+
+/* 3. Dấu chấm phân trang (Pagination) */
+.swiper-pagination-bullet {
+    background: white !important;
+    opacity: 0.6 !important;
+    width: 10px !important;
+    height: 10px !important;
+}
+
+.swiper-pagination-bullet-active {
+    opacity: 1 !important;
+    background: white !important; /* Màu trắng sáng khi active */
+}
+
+/* 4. Ẩn SVG Definition (chỉ dùng để tham chiếu clip-path) */
+.clip-svg-def {
+    position: absolute;
+    width: 0;
+    height: 0;
+}
+
+/* Responsive tinh chỉnh margin */
+@media (min-width: 768px) {
+    .hero-section {
+        margin-bottom: -1.75rem; /* md:-mb-7 */
+    }
+}
+/* 5 */
+/* --- INTRO & VIDEO SECTION --- */
+
+.intro-section {
+    padding: 40px 0;
+    background-color: #f9fafb; /* Màu xám rất nhạt (gray-50) */
+}
+
+/* Container giới hạn độ rộng */
+.intro-container {
+    max-width: 1152px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* Grid Layout 2 cột */
+.intro-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Mặc định 1 cột trên mobile */
+    gap: 32px;
+    align-items: center;
+}
+
+/* 1. Phần nội dung bên trái */
+.intro-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #c0006e; /* Màu hồng đậm hơn chút để dễ đọc */
+    margin-bottom: 16px;
+    line-height: 1.3;
+}
+
+.intro-description p {
+    font-size: 16px;
+    color: #4b5563; /* Gray-600 */
+    line-height: 1.6;
+    margin-bottom: 20px;
+    font-weight: 300;
+}
+
+/* Danh sách checkmark */
+.benefit-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.benefit-item {
+    display: flex;
+    align-items: flex-start;
+}
+
+.check-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    margin-right: 8px;
+}
+
+.benefit-text {
+    font-size: 15px;
+    color: #4b5563;
+    line-height: 1.5;
+}
+
+/* Nút bấm */
+.btn-primary {
+    background-color: #d82d8b; /* Hồng MoMo */
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 10px 24px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: #b01a6e;
+}
+
+/* 2. Phần Video bên phải */
+.intro-video-wrapper {
+    width: 100%;
+}
+
+.video-container {
+    position: relative;
+    width: 100%;
+    /* Tỉ lệ khung hình 16:9 */
+    aspect-ratio: 16 / 9;
+    background-color: #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.video-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Nút Play tròn giữa hình */
+.play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 64px;
+    height: 64px;
+    background-color: rgba(0, 0, 0, 0.4); /* Nền đen mờ */
+    border: 2px solid white;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 4px; /* Căn chỉnh tam giác play cho cân */
+    transition: transform 0.2s, background-color 0.2s;
+    z-index: 10;
+}
+
+.play-btn svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* Hiệu ứng hover nút Play */
+.play-btn:hover {
+    background-color: rgba(0, 0, 0, 0.6);
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* RESPONSIVE */
+@media (min-width: 768px) {
+    .intro-section {
+        padding: 56px 0;
+    }
+    
+    .intro-grid {
+        grid-template-columns: 1fr 1fr; /* Chia 2 cột trên Tablet/PC */
+        gap: 48px;
+    }
+
+    .intro-title {
+        font-size: 32px; /* Chữ to hơn trên màn hình lớn */
+        margin-bottom: 24px;
+    }
+    
+    .intro-container {
+        padding: 0 32px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .intro-title {
+        font-size: 36px;
+    }
+}
+/* 6 */
+/* --- REASON SECTION --- */
+
+.reason-section {
+    padding: 40px 0;
+    background-color: white; /* Nền trắng như ảnh mẫu */
+}
+
+.reason-container {
+    max-width: 1152px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* 1. Phần Tiêu đề */
+.reason-header {
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+.reason-title-wrapper {
+    max-width: 600px; /* Giới hạn chiều rộng ảnh tiêu đề để không quá to */
+    margin: 0 auto;
+}
+
+.reason-title-wrapper img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* 2. Lưới hiển thị (Grid) */
+.reason-grid {
+    display: grid;
+    /* Mặc định trên Mobile: 2 cột (giống code gốc grid-cols-2) */
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 16px; /* Khoảng cách giữa các ô */
+    
+    /* Giới hạn chiều rộng lưới để các ô không bị giãn quá mức */
+    max-width: 800px; 
+    margin: 0 auto;
+}
+
+/* 3. Thẻ Lý do (Card) */
+.reason-card {
+    position: relative;
+    width: 100%;
+    /* Tỉ lệ khung hình chuẩn từ file gốc: 310/210 */
+    aspect-ratio: 310 / 210;
+    transition: transform 0.3s ease, filter 0.3s ease;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.reason-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Đảm bảo ảnh phủ kín khung */
+    display: block;
+}
+
+/* Hiệu ứng Hover (di chuột vào) */
+.reason-card:hover {
+    transform: translateY(-5px); /* Nổi lên nhẹ */
+    filter: brightness(1.05);    /* Sáng hơn một chút */
+}
+
+/* RESPONSIVE */
+
+/* Trên máy tính bảng và màn hình lớn (Tablet/Desktop) */
+@media (min-width: 768px) {
+    .reason-section {
+        padding: 60px 0;
+    }
+
+    .reason-grid {
+        /* Chuyển thành 3 cột (md:grid-cols-3) */
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+    }
+    
+    .reason-header {
+        margin-bottom: 40px;
+    }
+}
+/* 7 */
+/* --- SECTION WRAPPER --- */
+.momo-autopay-section {
+    padding: 60px 0 80px 0; /* Khoảng cách trên dưới rộng rãi */
+    background-color: #fff0f6; /* Màu nền hồng phấn nhạt chuẩn */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.autopay-container {
+    max-width: 1152px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* --- TIÊU ĐỀ --- */
+.autopay-heading {
+    text-align: center;
+    color: #cf2a80; /* Màu hồng đậm thương hiệu */
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 50px;
+}
+
+/* --- GRID LAYOUT --- */
+.autopay-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Mobile: 1 cột */
+    gap: 24px;
+}
+
+/* --- THẺ CARD --- */
+.autopay-card {
+    background-color: white;
+    border-radius: 16px; /* Bo góc tròn trịa */
+    /* Tăng padding để thẻ trông to và thoáng như ảnh */
+    padding: 40px 24px; 
+    height: 100%; /* Giữ các thẻ cao bằng nhau */
+    display: flex;
+    flex-direction: column;
+    /* Loại bỏ border/shadow đậm để giống ảnh phẳng clean */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02); 
+}
+
+/* --- ICON TRONG CARD --- */
+.card-icon-wrapper {
+    height: 80px; /* Chiều cao cố định giữ icon thẳng hàng */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+
+.card-icon-wrapper img {
+    max-height: 100%;
+    width: auto;
+    object-fit: contain;
+}
+
+/* --- TIÊU ĐỀ CARD --- */
+.card-title {
+    text-align: center;
+    color: #cf2a80;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+}
+
+/* --- DANH SÁCH LỢI ÍCH & ÁP DỤNG (Có dấu tích) --- */
+.autopay-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.autopay-list li {
+    position: relative;
+    padding-left: 36px; /* Chừa chỗ cho icon dấu tích */
+    margin-bottom: 16px; /* Khoảng cách giữa các dòng */
+    color: #333; /* Màu chữ đen xám */
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+/* Icon dấu tích tròn hồng bằng CSS */
+.autopay-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 2px; /* Căn chỉnh icon khớp với dòng đầu tiên của text */
+    width: 24px;
+    height: 24px;
+    /* SVG icon dấu tích chuẩn: Nền hồng nhạt, dấu tích hồng đậm */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23fce7f3'/%3E%3Cpath d='M17 8L10 15L7 12' stroke='%23db2777' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+/* --- CỘT ĐĂNG KÝ (Text thường) --- */
+.autopay-steps {
+    font-size: 15px;
+    color: #333;
+    line-height: 1.6;
+    text-align: left;
+}
+
+.steps-intro {
+    margin-bottom: 12px;
+}
+
+.step-item {
+    margin-bottom: 12px;
+}
+
+.step-item strong {
+    font-weight: 700;
+    color: #000;
+}
+
+/* --- RESPONSIVE CHO PC --- */
+@media (min-width: 768px) {
+    .autopay-grid {
+        grid-template-columns: repeat(3, 1fr); /* 3 Cột */
+        gap: 30px; /* Khoảng cách giữa các cột rộng hơn */
+    }
+
+    .autopay-heading {
+        font-size: 32px;
+        margin-bottom: 60px; /* Đẩy tiêu đề xa các thẻ hơn chút */
+    }
+}
+/* 8 */
+/* --- PARTNERS SECTION --- */
+
+.partners-section {
+    padding: 60px 0;
+    background-color: #f9fafb; /* Xám nhạt */
+}
+
+.partners-container {
+    max-width: 1152px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* Ribbon Header */
+.partners-header {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.ribbon-wrapper {
+    max-width: 450px;
+    width: 100%;
+}
+
+.ribbon-img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Grid Layout */
+.partners-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* 1 cột trên mobile */
+    gap: 16px;
+}
+
+/* Card Đối tác */
+.partner-card {
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 12px;
+    transition: all 0.3s ease;
+    min-height: 103px;
+}
+
+.partner-card:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+    border-color: #fce7f3;
+}
+
+/* Logo */
+.partner-logo {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid #f3f4f6;
+}
+
+.partner-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Thông tin text */
+.partner-info {
+    flex: 1;
+    padding-left: 16px;
+}
+
+.partner-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #d82d8b; /* Màu hồng MoMo */
+    margin-bottom: 2px;
+}
+
+.partner-desc {
+    font-size: 12px;
+    color: #6b7280;
+    line-height: 1.4;
+    margin-bottom: 4px;
+    /* Cắt chữ nếu quá dài (Line clamp) */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.partner-link {
+    font-size: 13px;
+    color: #3b82f6; /* Màu xanh link */
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.partner-link:hover {
+    text-decoration: underline;
+}
+
+/* RESPONSIVE */
+
+/* Tablet trở lên: 2 cột */
+@media (min-width: 640px) {
+    .partners-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Desktop trở lên: 3 cột */
+@media (min-width: 1024px) {
+    .partners-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+    
+    .partners-container {
+        padding: 0 32px;
+    }
+}
+/* 9 */
+.momo-offers { padding: 60px 0; background-color: #ffffff; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.offers-header { text-align: center; margin-bottom: 40px; }
+.offers-title { color: #d82d8b; font-size: 32px; font-weight: 700; margin-bottom: 15px; }
+.offers-desc { color: #666; font-size: 16px; line-height: 1.6; max-width: 800px; margin: 0 auto; }
+
+/* Grid layout */
+.offers-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; }
+@media (min-width: 1024px) { .offers-grid { grid-template-columns: repeat(4, 1fr); } }
+
+/* Card Style */
+.offer-card { text-decoration: none; display: flex; flex-direction: column; background: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); transition: 0.3s; height: 100%; }
+.offer-card:hover { transform: translateY(-8px); box-shadow: 0 8px 24px rgba(216, 45, 139, 0.2); }
+
+/* Kích thước ảnh to 16:9 */
+.card-img { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background-color: #f3f4f6; }
+.card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.card-content { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+.card-title { font-size: 15px; font-weight: 600; line-height: 1.4; color: #333; margin-bottom: 15px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.offer-card:hover .card-title { color: #d82d8b; }
+.card-date { font-size: 13px; color: #9ca3af; margin-top: auto; }
+
+/* Logic ẩn hiện */
+.is-hidden { display: none !important; }
+.is-hidden.is-visible { display: flex !important; animation: fadeIn 0.5s ease forwards; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Nút bấm */
+.offers-footer { text-align: center; margin-top: 40px; }
+.btn-toggle { display: inline-flex; align-items: center; padding: 10px 30px; border: 1px solid #d82d8b; background-color: #ffffff; color: #d82d8b; border-radius: 30px; font-weight: 600; cursor: pointer; }
+.btn-toggle svg { margin-right: 8px; transition: transform 0.3s ease; }
+.btn-toggle.expanded svg { transform: rotate(180deg); }
+/* 10 */
+.guide-section { padding: 60px 0; background-color: #fdf2f8; font-family: sans-serif; }
+.guide-container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+.guide-main-title { text-align: center; color: #d82d8b; font-size: 30px; margin-bottom: 30px; font-weight: 700; }
+.guide-tabs { display: flex; justify-content: center; gap: 20px; border-bottom: 1px solid #eee; margin-bottom: 40px; }
+.tab-item { background: none; border: none; padding: 10px 20px; font-weight: 600; color: #777; cursor: pointer; border-bottom: 3px solid transparent; }
+.tab-item.active { color: #d82d8b; border-bottom: 3px solid #d82d8b; }
+.guide-wrapper { display: flex; align-items: flex-start; justify-content: center; gap: 60px; flex-wrap: wrap; }
+.iphone-mockup { width: 280px; border: 12px solid #333; border-radius: 40px; overflow: hidden; background: #000; box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+.iphone-mockup img { width: 100%; display: block; height: 500px; object-fit: cover; }
+.guide-right { flex: 1; max-width: 500px; min-width: 300px; }
+.step-box { position: relative; padding-left: 60px; padding-bottom: 35px; cursor: pointer; }
+.step-box:not(:last-child)::after { content: ''; position: absolute; left: 18px; top: 40px; bottom: 5px; width: 2px; border-left: 2px dashed #fad7e6; }
+.step-num { position: absolute; left: 0; top: 0; width: 38px; height: 38px; background: #fad7e6; color: #d82d8b; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; z-index: 2; }
+.step-box.active .step-num { background: #d82d8b; color: #fff; }
+.step-text { font-size: 16px; color: #444; margin: 0; padding-top: 8px; }
+.step-box.active .step-text { color: #d82d8b; font-weight: 700; }
+.step-sub-desc { display: none; font-size: 14px; color: #666; margin-top: 10px; line-height: 1.5; }
+.step-box.active .step-sub-desc { display: block; }
+/* 11 */
+/* --- FAQ SECTION STYLE --- */
+.faq-section {
+    padding: 80px 0;
+    background-color: #fafafa;
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+.faq-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Layout 2 cột: Trái (Tiêu đề) - Phải (Nội dung) */
+.faq-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 60px;
+}
+
+/* Cột Trái */
+.faq-header {
+    flex: 1;
+    min-width: 300px;
+}
+
+.faq-title {
+    color: #d82d8b; /* Màu hồng thương hiệu */
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 15px;
+}
+
+.faq-subtitle {
+    color: #6b7280;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+/* Cột Phải */
+.faq-list {
+    flex: 1.8;
+    min-width: 350px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.faq-item {
+    border-bottom: 1px solid #e5e7eb;
+}
+
+/* Nút bấm câu hỏi */
+.faq-btn {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Căn giữa icon và chữ theo chiều dọc */
+    padding: 24px 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.3s;
+}
+
+.faq-question {
+    font-size: 18px;
+    font-weight: 600;
+    color: #374151;
+    padding-right: 20px; /* Khoảng cách để chữ không đè lên icon */
+}
+
+.faq-btn:hover .faq-question {
+    color: #d82d8b;
+}
+
+.faq-icon {
+    flex-shrink: 0;
+    color: #9ca3af;
+    transition: transform 0.3s ease;
+}
+
+/* Trạng thái Active */
+.faq-item.active .faq-icon {
+    transform: rotate(180deg);
+    color: #d82d8b;
+}
+
+.faq-item.active .faq-question {
+    color: #d82d8b;
+}
+
+/* Phần nội dung câu trả lời (Accordion logic) */
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease-out; /* Hiệu ứng trượt */
+}
+
+.faq-item.active .faq-answer {
+    max-height: 2000px; /* Đặt chiều cao đủ lớn để chứa nội dung dài */
+}
+
+.answer-content {
+    padding-bottom: 24px;
+    color: #4b5563;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Style cho danh sách trong câu trả lời */
+.faq-steps {
+    list-style-type: disc;
+    padding-left: 20px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.faq-steps li {
+    margin-bottom: 8px;
+}
+
+/* Responsive Mobile */
+@media (max-width: 768px) {
+    .faq-layout {
+        flex-direction: column;
+        gap: 30px;
+    }
+    
+    .faq-header {
+        text-align: center;
+    }
+    
+    .faq-title {
+        font-size: 28px;
+    }
+}
+/* 12 */
+/* --- SECURITY SECTION --- */
+.security-section {
+    padding: 60px 0;
+    background-color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+.security-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.main-title {
+    color: #d82d8b; /* Hồng MoMo */
+    font-size: 32px;
+    font-weight: 700;
+}
+
+/* Tabs Navigation */
+.security-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 40px;
+    border-bottom: 1px solid #eee;
+}
+
+.tab-btn {
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #666;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.tab-btn:hover, 
+.tab-btn.active {
+    color: #d82d8b;
+    border-bottom-color: #d82d8b;
+}
+
+/* Content Area */
+.tab-panel {
+    display: none; /* Ẩn mặc định */
+    animation: fadeIn 0.5s ease;
+}
+
+.tab-panel.active {
+    display: block; /* Hiện khi active */
+}
+
+/* Layout 2 cột: Ảnh bên phải, chữ bên trái */
+.panel-layout {
+    display: flex;
+    flex-direction: row-reverse; /* Đảo ngược để ảnh qua phải */
+    align-items: center;
+    gap: 40px;
+}
+
+.panel-image {
+    flex: 1;
+}
+
+.panel-image img {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+.panel-info {
+    flex: 1;
+}
+
+/* Item checkmark + text */
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.check-icon {
+    width: 24px;
+    height: 24px;
+    background-color: #e6fffa; /* Xanh nhạt nền icon */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.check-icon svg {
+    width: 16px;
+    height: 16px;
+    color: #d82d8b; /* Màu icon hồng */
+}
+
+.info-item p {
+    margin: 0;
+    font-size: 16px;
+    color: #333;
+    line-height: 1.5;
+}
+
+/* Hiệu ứng hiện dần */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive Mobile */
+@media (max-width: 768px) {
+    .panel-layout {
+        flex-direction: column; /* Xếp chồng dọc */
+    }
+    
+    .panel-image {
+        margin-bottom: 20px;
+    }
+    
+    .security-tabs {
+        gap: 10px;
+        flex-wrap: nowrap;
+        overflow-x: auto; /* Cuộn ngang nếu màn hình quá nhỏ */
+        justify-content: flex-start;
+    }
+    
+    .tab-btn {
+        white-space: nowrap;
+    }
+}
+/* 13 */
+/* --- SEO ARTICLE SECTION --- */
+.seo-section {
+    padding: 60px 0;
+    background-color: #fff;
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+.seo-container {
+    max-width: 900px; /* Giới hạn chiều rộng để dễ đọc */
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.seo-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.seo-title {
+    color: #d82d8b;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+/* Phần nội dung bài viết */
+.article-content {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #4b5563;
+    position: relative;
+    transition: max-height 0.5s ease; /* Hiệu ứng mở mượt */
+}
+
+.article-content h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-top: 25px;
+    margin-bottom: 10px;
+    color: #000;
+}
+
+.article-content h4 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-top: 15px;
+    margin-bottom: 8px;
+}
+
+.article-content ul {
+    list-style-type: disc;
+    padding-left: 20px;
+    margin-bottom: 15px;
+}
+
+.article-content li {
+    margin-bottom: 8px;
+}
+
+/* --- LOGIC ẨN / HIỆN --- */
+
+/* Trạng thái thu gọn */
+.article-content.collapsed {
+    max-height: 300px; /* Chiều cao mặc định khi đóng */
+    overflow: hidden;
+}
+
+/* Lớp phủ mờ (Gradient fade) khi thu gọn */
+.article-content.collapsed::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,1));
+    pointer-events: none;
+}
+
+/* Trạng thái mở rộng */
+.article-content.expanded {
+    max-height: none; /* Hiển thị toàn bộ */
+    padding-bottom: 20px;
+}
+
+/* --- BUTTON STYLE --- */
+.seo-footer {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.read-more-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background-color: #f3f4f6; /* Nền xám nhẹ */
+    color: #007bff; /* Màu xanh link (hoặc đổi thành #d82d8b nếu muốn hồng) */
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.read-more-btn:hover {
+    background-color: #e5e7eb;
+}
+
+.read-more-btn svg {
+    transition: transform 0.3s ease;
+}
+
+/* Xoay mũi tên khi mở rộng */
+.read-more-btn.open svg {
+    transform: rotate(180deg);
+}
+/* 14 */
+/* ====================================================== */
+/* DÁN ĐOẠN NÀY VÀO CUỐI CÙNG FILE CSS (SAU TẤT CẢ)      */
+/* ====================================================== */
+
+/* --- 1. NÚT THANH TOÁN (STICKY FOOTER) --- */
+.sticky-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: #fdf2f8; /* Nền hồng nhạt */
+    padding: 15px 0;
+    z-index: 100;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+    display: flex;
+    justify-content: center;
+}
+
+.btn-payment {
+    background-color: #d82d8b; /* Màu hồng đậm */
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 12px 40px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 4px 6px rgba(216, 45, 139, 0.2);
+}
+.btn-payment:hover { background-color: #b01b6c; }
+
+/* --- 2. KHUNG MODAL (CỬA SỔ BẬT LÊN) --- */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 999;
+    display: none; /* Mặc định ẩn */
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-overlay.active { display: flex; animation: fadeIn 0.3s; }
+
+.modal-container {
+    background-color: white;
+    width: 100%;
+    max-width: 850px;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-body {
+    display: flex;
+    flex-wrap: wrap; /* Quan trọng để chia cột */
+    width: 100%;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px; right: 15px;
+    font-size: 28px;
+    color: white; /* Màu trắng để hiện trên nền hồng */
+    background: none; border: none;
+    cursor: pointer; z-index: 100;
+    opacity: 0.8;
+}
+.close-btn:hover { opacity: 1; }
+
+/* --- 3. CỘT TRÁI (HƯỚNG DẪN) --- */
+.col-guide {
+    flex: 1;
+    background: #ffffff;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    min-width: 300px;
+}
+
+.guide-item { display: flex; align-items: flex-start; gap: 15px; }
+.guide-icon img { width: 40px; height: auto; }
+.guide-text strong { display: block; font-size: 16px; color: #333; margin-bottom: 5px; }
+.guide-text p { margin: 0; font-size: 14px; color: #666; line-height: 1.4; }
+
+/* --- 4. CỘT PHẢI (QR CODE - NỀN HỒNG) --- */
+.col-qr {
+    flex: 1.2;
+    background: linear-gradient(135deg, #d82d8b 0%, #ad006c 100%);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    position: relative;
+    min-width: 320px;
+}
+
+/* Họa tiết nền */
+.col-qr::before {
+    content: ''; position: absolute; top:0; left:0; right:0; bottom:0;
+    background-image: radial-gradient(rgba(255,255,255,0.15) 1px, transparent 1px);
+    background-size: 15px 15px;
+    pointer-events: none;
+}
+
+.qr-title {
+    font-size: 18px; margin-bottom: 20px; font-weight: 600;
+    line-height: 1.4; padding: 0 10px; z-index: 2;
+}
+
+/* Khung viền mờ */
+.qr-wrapper {
+    position: relative; padding: 6px;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 16px; margin-bottom: 15px; z-index: 2;
+}
+
+/* Khung trắng chính */
+.qr-frame-bg {
+    background: white; padding: 10px; border-radius: 12px;
+    position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+.qr-img-box {
+    position: relative; width: 200px; height: 200px; margin: 0 auto;
+}
+
+.qr-code-main {
+    width: 100%; height: 100%; object-fit: contain; display: block;
+}
+
+.qr-logo-center {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px; height: 40px;
+    background: white; border-radius: 8px;
+    padding: 3px; z-index: 5;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* 4 Góc màu hồng */
+.corner {
+    position: absolute; width: 20px; height: 20px;
+    border: 3px solid #d82d8b; z-index: 2; pointer-events: none;
+}
+.top-left { top: 8px; left: 8px; border-right: none; border-bottom: none; border-top-left-radius: 8px; }
+.top-right { top: 8px; right: 8px; border-left: none; border-bottom: none; border-top-right-radius: 8px; }
+.bottom-left { bottom: 8px; left: 8px; border-right: none; border-top: none; border-bottom-left-radius: 8px; }
+.bottom-right { bottom: 8px; right: 8px; border-left: none; border-top: none; border-bottom-right-radius: 8px; }
+
+.qr-note {
+    display: flex; align-items: center; justify-content: center;
+    gap: 10px; font-size: 13px; opacity: 0.95; margin-top: 10px; z-index: 2;
+}
+
+.close-btn-mobile { display: none; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* --- 5. RESPONSIVE MOBILE (QUAN TRỌNG: PHẢI ĐỂ CUỐI CÙNG) --- */
+/* ================================================= */
+/* PHẦN 1: GIAO DIỆN CHÍNH (ÁP DỤNG CHO MÁY TÍNH)    */
+/* ================================================= */
+
+/* --- CỘT PHẢI: QR CODE (NỀN HỒNG) --- */
+.col-qr {
+    flex: 1.2;
+    /* Màu nền hồng gradient chuẩn */
+    background: linear-gradient(135deg, #d82d8b 0%, #ad006c 100%);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    position: relative;
+    min-width: 320px;
+    /* Bo góc khớp với modal */
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+/* Họa tiết chấm bi mờ nền */
+.col-qr::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.15) 1px, transparent 1px);
+    background-size: 15px 15px;
+    pointer-events: none;
+}
+
+.qr-title {
+    font-size: 18px;
+    margin-bottom: 20px;
+    font-weight: 600;
+    line-height: 1.4;
+    padding: 0 10px;
+    z-index: 2;
+}
+
+/* Khung viền mờ bao ngoài */
+.qr-wrapper {
+    position: relative;
+    padding: 6px;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 16px;
+    margin-bottom: 15px;
+    z-index: 2;
+}
+
+/* Khung trắng chính */
+.qr-frame-bg {
+    background: white;
+    padding: 10px;
+    border-radius: 12px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+/* Ảnh QR */
+.qr-img-box {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto;
+}
+
+.qr-code-main {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.qr-logo-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    background: white;
+    border-radius: 8px;
+    padding: 3px;
+    z-index: 5;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* 4 Góc trang trí */
+.corner {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 3px solid #d82d8b;
+    z-index: 2;
+    pointer-events: none;
+}
+.top-left { top: 8px; left: 8px; border-right: none; border-bottom: none; border-top-left-radius: 8px; }
+.top-right { top: 8px; right: 8px; border-left: none; border-bottom: none; border-top-right-radius: 8px; }
+.bottom-left { bottom: 8px; left: 8px; border-right: none; border-top: none; border-bottom-left-radius: 8px; }
+.bottom-right { bottom: 8px; right: 8px; border-left: none; border-top: none; border-bottom-right-radius: 8px; }
+
+/* Ghi chú dưới cùng */
+.qr-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 13px;
+    opacity: 0.95;
+    margin-top: 10px;
+    z-index: 2;
+}
+
+.close-btn-mobile { display: none; }
+
+/* Hiệu ứng chuyển động */
+@keyframes zoomIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* ================================================= */
+/* PHẦN 2: ĐIỀU CHỈNH RIÊNG CHO ĐIỆN THOẠI (MOBILE)  */
+/* (Phần này BẮT BUỘC phải nằm cuối cùng)            */
+/* ================================================= */
+/* ====================================================== */
+/* PHẦN 1: GIAO DIỆN CHÍNH (ÁP DỤNG CHO CẢ MÁY TÍNH & ĐT) */
+/* (Dán đoạn này vào cuối file CSS, KHÔNG nằm trong @media) */
+/* ====================================================== */
+
+/* --- NÚT THANH TOÁN (STICKY FOOTER) --- */
+.sticky-footer {
+    position: fixed; bottom: 0; left: 0; width: 100%;
+    background-color: #fdf2f8; padding: 15px 0; z-index: 100;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+    display: flex; justify-content: center;
+}
+.btn-payment {
+    background-color: #d82d8b; color: white; font-size: 16px; font-weight: 700;
+    text-transform: uppercase; padding: 12px 40px; border: none; border-radius: 8px;
+    cursor: pointer; transition: 0.3s; box-shadow: 0 4px 6px rgba(216, 45, 139, 0.2);
+}
+.btn-payment:hover { background-color: #b01b6c; }
+
+/* --- KHUNG MODAL --- */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); z-index: 999;
+    display: none; justify-content: center; align-items: center; padding: 20px;
+}
+.modal-overlay.active { display: flex; animation: fadeIn 0.3s; }
+
+.modal-container {
+    background-color: white; width: 100%; max-width: 850px;
+    border-radius: 12px; overflow: hidden; position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3); display: flex; flex-direction: column;
+}
+.modal-body { display: flex; flex-wrap: wrap; width: 100%; }
+
+.close-btn {
+    position: absolute; top: 10px; right: 15px; font-size: 28px;
+    color: white; background: none; border: none; cursor: pointer;
+    z-index: 100; opacity: 0.8;
+}
+.close-btn:hover { opacity: 1; }
+
+/* --- CỘT TRÁI (HƯỚNG DẪN) --- */
+.col-guide {
+    flex: 1; background: #ffffff; padding: 40px;
+    display: flex; flex-direction: column; justify-content: center;
+    gap: 20px; min-width: 300px;
+}
+.guide-item { display: flex; align-items: flex-start; gap: 15px; }
+.guide-icon img { width: 40px; height: auto; }
+.guide-text strong { display: block; font-size: 16px; color: #333; margin-bottom: 5px; }
+.guide-text p { margin: 0; font-size: 14px; color: #666; line-height: 1.4; }
+
+/* --- CỘT PHẢI (QR CODE - NỀN HỒNG) --- */
+.col-qr {
+    flex: 1.2;
+    /* MÀU NỀN HỒNG GRADIENT */
+    background: linear-gradient(135deg, #d82d8b 0%, #ad006c 100%);
+    padding: 30px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    color: white; position: relative; min-width: 320px;
+    border-top-right-radius: 12px; border-bottom-right-radius: 12px;
+}
+
+/* Họa tiết nền */
+.col-qr::before {
+    content: ''; position: absolute; top:0; left:0; right:0; bottom:0;
+    background-image: radial-gradient(rgba(255,255,255,0.15) 1px, transparent 1px);
+    background-size: 15px 15px; pointer-events: none;
+}
+
+.qr-title {
+    font-size: 18px; margin-bottom: 20px; font-weight: 600;
+    line-height: 1.4; padding: 0 10px; z-index: 2;
+}
+
+/* Khung viền mờ */
+.qr-wrapper {
+    position: relative; padding: 6px;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 16px; margin-bottom: 15px; z-index: 2;
+}
+
+/* Khung trắng chính */
+.qr-frame-bg {
+    background: white; padding: 10px; border-radius: 12px;
+    position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+.qr-img-box { position: relative; width: 200px; height: 200px; margin: 0 auto; }
+.qr-code-main { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+.qr-logo-center {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 40px; height: 40px; background: white; border-radius: 8px;
+    padding: 3px; z-index: 5; box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* 4 Góc trang trí */
+.corner {
+    position: absolute; width: 20px; height: 20px;
+    border: 3px solid #d82d8b; z-index: 2; pointer-events: none;
+}
+.top-left { top: 8px; left: 8px; border-right: none; border-bottom: none; border-top-left-radius: 8px; }
+.top-right { top: 8px; right: 8px; border-left: none; border-bottom: none; border-top-right-radius: 8px; }
+.bottom-left { bottom: 8px; left: 8px; border-right: none; border-top: none; border-bottom-left-radius: 8px; }
+.bottom-right { bottom: 8px; right: 8px; border-left: none; border-top: none; border-bottom-right-radius: 8px; }
+
+.qr-note {
+    display: flex; align-items: center; justify-content: center;
+    gap: 10px; font-size: 13px; opacity: 0.95; margin-top: 10px; z-index: 2;
+}
+.close-btn-mobile { display: none; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ====================================================== */
+/* ================================================= */
+/* CSS FINAL - SỬA LỖI HIỂN THỊ QR & LOGO            */
+/* (Dán đoạn này vào cuối cùng file styles.css)      */
+/* ================================================= */
+
+/* ================================================= */
+/* CSS FINAL FIX - SỬA LỖI ICON VÀ GIAO DIỆN         */
+/* (Dán vào dòng cuối cùng của file styles.css)      */
+/* ================================================= */
+
+/* 1. Cột chứa nền hồng */
+.qr-section-final {
+    flex: 1.2;
+    background: linear-gradient(135deg, #d82d8b 0%, #ad006c 100%) !important;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    position: relative;
+    min-width: 320px;
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+/* 2. Họa tiết nền */
+.qr-section-final::before {
+    content: ''; position: absolute; top:0; left:0; right:0; bottom:0;
+    background-image: radial-gradient(rgba(255,255,255,0.15) 1px, transparent 1px);
+    background-size: 15px 15px; pointer-events: none;
+}
+
+/* 3. Tiêu đề */
+.qr-title-final {
+    font-size: 18px; margin-bottom: 25px; font-weight: 600;
+    line-height: 1.4; color: white; z-index: 2;
+}
+
+/* 4. Hộp mờ bao ngoài */
+.qr-box-final {
+    padding: 6px;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 16px; margin-bottom: 20px;
+    display: inline-block; z-index: 2;
+}
+
+/* 5. Nền trắng chứa QR */
+.qr-white-bg {
+    background: white; padding: 12px;
+    border-radius: 12px; position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    width: 220px; height: 220px;
+    box-sizing: content-box;
+}
+
+/* 6. Vùng hiển thị ảnh */
+.qr-image-area {
+    width: 100%; height: 100%; position: relative;
+}
+
+.main-qr-code {
+    width: 100%; height: 100%; object-fit: contain; display: block;
+}
+
+/* 7. Logo MoMo ở giữa */
+.logo-overlay {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 44px; height: 44px;
+    background: white; border-radius: 8px;
+    padding: 3px; z-index: 10;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    display: flex; align-items: center; justify-content: center;
+}
+.tiny-logo { width: 100%; height: 100%; object-fit: contain; }
+
+/* 8. Bốn góc trang trí */
+.decor-corner {
+    position: absolute; width: 22px; height: 22px;
+    border: 3px solid #d82d8b; z-index: 5;
+}
+.top-left { top: 10px; left: 10px; border-right: none; border-bottom: none; border-top-left-radius: 8px; }
+.top-right { top: 10px; right: 10px; border-left: none; border-bottom: none; border-top-right-radius: 8px; }
+.bottom-left { bottom: 10px; left: 10px; border-right: none; border-top: none; border-bottom-left-radius: 8px; }
+.bottom-right { bottom: 10px; right: 10px; border-left: none; border-top: none; border-bottom-right-radius: 8px; }
+
+/* 9. PHẦN SỬA LỖI ICON BÊN DƯỚI */
+.qr-bottom-note {
+    display: flex; align-items: center; justify-content: center;
+    gap: 10px; font-size: 13px; margin-top: 5px; z-index: 2;
+}
+
+/* Biến icon màu đen thành màu trắng */
+.note-icon-white {
+    width: 24px; height: 24px;
+    filter: brightness(0) invert(1); /* QUAN TRỌNG: Làm trắng icon */
+    opacity: 0.9;
+}
+
+.qr-bottom-note span { opacity: 0.95; text-align: left; }
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .modal-body { flex-direction: column-reverse; }
+    .qr-section-final { border-radius: 0; padding: 40px 20px; width: 100%; }
+}
+/* 15 */
+/* --- FOOTER STYLE (FINAL FIX) --- */
+.momo-main-footer {
+   background-color: #000000 !important;
+    color: #ffffff;
+    width: 100%;
+    position: relative; /* Quan trọng để nằm dưới cùng */
+    z-index: 10;
+    margin-top: 0;
+    clear: both;
+    font-family: Arial, sans-serif;
+    padding-top: 40px;
+}
+
+.momo-footer-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 40px 20px;
+}
+
+/* Chia lưới 4 cột */
+.footer-grid-top {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 cột bằng nhau */
+    gap: 30px;
+}
+
+/* Style cho chữ và Link */
+.footer-heading {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 15px;
+}
+
+.footer-links {
+    list-style: none; padding: 0; margin: 0;
+}
+
+.footer-links li { margin-bottom: 10px; }
+
+.footer-links a, .address-line, .contact-line, .company-details p {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.footer-links a:hover { color: #ffffff; }
+
+/* Fix icon bị to */
+.icons-list img {
+    width: 18px; height: 18px;
+    margin-right: 8px; vertical-align: middle;
+}
+
+/* Phần bản quyền dưới cùng */
+.momo-footer-bottom {
+    background-color: #1f2937;
+    border-top: 1px solid #374151;
+    padding: 20px 0;
+}
+
+.bottom-grid {
+    display: flex;
+    justify-content: space-between;
+    max-width: 1200px; margin: 0 auto; padding: 0 20px;
+}
+
+.bottom-company { position: relative; padding-left: 50px; }
+.bottom-logo { position: absolute; left: 0; top: 0; width: 40px; }
+
+/* Responsive Mobile */
+@media (max-width: 768px) {
+    .footer-grid-top { grid-template-columns: 1fr; } /* Về 1 cột */
+    .bottom-grid { flex-direction: column; }
+    .bottom-license, .desktop-only { display: none; }
+    .mobile-only, .footer-toggle-btn { display: block; }
+    
+    /* Ẩn nội dung CSKH mặc định */
+    .footer-content-group { display: none; margin-top: 10px; }
+    .footer-content-group.active { display: block; }
+    .footer-toggle-btn { background: none; border: none; color: white; float: right; }
+}
+/* ======================================================== */
+/* FIX LỖI LOGO VÀ ICON GIỐNG ẢNH SỐ 2 (Dán vào cuối file)  */
+/* ======================================================== */
+
+/* 1. Sửa Logo MoMo ở góc dưới cùng (trong phần nền đen) */
+.bottom-company {
+    position: relative;
+    padding-left: 48px !important; /* Chừa khoảng trống bên trái cho logo */
+    min-height: 40px;
+}
+
+.bottom-logo {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 36px !important; /* Kích thước chuẩn 36px giống web thật */
+    height: 36px !important;
+    object-fit: contain;
+    display: block;
+}
+
+/* 2. Sửa thông tin công ty cho thẳng hàng */
+.company-details h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.9);
+    margin-top: 0;
+    margin-bottom: 6px;
+    line-height: 1.2;
+}
+
+.company-details p {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 4px;
+}
+
+/* 3. Sửa Logo "Đã đăng ký Bộ Công Thương" */
+.cert-block img {
+    width: 130px !important; /* Kích thước chuẩn */
+    height: auto !important;
+    display: block;
+}
+
+/* 4. Sửa các icon Mạng xã hội (FB, Youtube...) tránh bị to đùng */
+.social-icons img {
+    width: 32px !important;
+    height: 32px !important;
+    object-fit: contain;
+    display: block;
+}
+
+.social-icons {
+    display: flex;
+    gap: 12px; /* Khoảng cách giữa các icon */
+}
